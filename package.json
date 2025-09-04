@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "express-validator": "^7.2.1",
+    "ioredis": "^5.7.0"
+  }
+}
