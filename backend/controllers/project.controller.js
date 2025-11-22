@@ -17,7 +17,7 @@ export const createProject = async (req, res) => {
 
     const newProject = await projectService.createProject({ name, userId });
 
-    res.status(201).json(newProject);
+    res.status(201).json({ project: newProject });
   } catch (err) {
     console.log(err);
     res.status(400).send(err.message);
@@ -117,5 +117,24 @@ export const updateFileTree = async (req,res) => {
     }catch(err){
         console.log(err);
         res.status(400).json({error :err.message})
+    }
+}
+
+export const addMessageController = async (req, res) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+        const { projectId, message, sender } = req.body;
+
+        const project = await projectService.addMessage({ projectId, message, sender });
+
+        return res.status(200).json({ project });
+    } catch (err) {
+        console.log(err);
+        res.status(400).json({ error: err.message });
     }
 }

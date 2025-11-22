@@ -4,7 +4,7 @@ import { UserContext } from '../context/user.context'
 
 const UserAuth = ({ children }) => {
 
-    const { user } = useContext(UserContext)
+    const { user, loading: contextLoading } = useContext(UserContext)
     const [loading, setLoading] = useState(true)
     const token = localStorage.getItem('token')
     const navigate = useNavigate()
@@ -13,12 +13,17 @@ const UserAuth = ({ children }) => {
 
 
     useEffect(() => {
+        // Wait for context to finish loading
+        if (contextLoading) {
+            return;
+        }
+        
         if (!token || !user) {
             navigate('/login')
         } else {
             setLoading(false)
         }
-    }, [token, user, navigate])
+    }, [token, user, navigate, contextLoading])
 
 
     if (loading) {

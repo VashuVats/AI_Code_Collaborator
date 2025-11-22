@@ -24,51 +24,54 @@ const Login = () => {
             console.log(res.data)
 
             localStorage.setItem('token', res.data.token)
+            localStorage.setItem('user', JSON.stringify(res.data.user))
             setUser(res.data.user)
 
             navigate('/')
         }).catch((err) => {
-            console.log(err.response.data)
+            console.error('Login error:', err);
+            const errorMessage = err.response?.data?.errors || err.response?.data?.error || err.message || 'Login failed';
+            alert(errorMessage);
         })
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-900">
-            <div className="bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-md">
-                <h2 className="text-2xl font-bold text-white mb-6">Login</h2>
+        <div className="min-h-screen flex items-center justify-center bg-[#050805]">
+            <div className="bg-[#0a0f0a] border border-[#133113] p-8 rounded-lg shadow-lg w-full max-w-md text-[#d1f7c4]">
+                <h2 className="text-2xl font-bold mb-6 scanline">Login</h2>
                 <form
                     onSubmit={submitHandler}
                 >
                     <div className="mb-4">
-                        <label className="block text-gray-400 mb-2" htmlFor="email">Email</label>
+                        <label className="block mb-2" htmlFor="email">Email</label>
                         <input
 
                             onChange={(e) => setEmail(e.target.value)}
                             type="email"
                             id="email"
-                            className="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-3 rounded bg-[#0d140d] border border-[#133113] focus:outline-none focus:ring-1 focus:ring-[#1f5c1f]"
                             placeholder="Enter your email"
                         />
                     </div>
                     <div className="mb-6">
-                        <label className="block text-gray-400 mb-2" htmlFor="password">Password</label>
+                        <label className="block mb-2" htmlFor="password">Password</label>
                         <input
                             onChange={(e) => setPassword(e.target.value)}
                             type="password"
                             id="password"
-                            className="w-full p-3 rounded bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full p-3 rounded bg-[#0d140d] border border-[#133113] focus:outline-none focus:ring-1 focus:ring-[#1f5c1f]"
                             placeholder="Enter your password"
                         />
                     </div>
                     <button
                         type="submit"
-                        className="w-full p-3 rounded bg-blue-500 text-white hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full p-3 rounded bg-[#0f3d0f] text-[#d1f7c4] hover:bg-[#145214] focus:outline-none"
                     >
                         Login
                     </button>
                 </form>
-                <p className="text-gray-400 mt-4">
-                    Don't have an account? <Link to="/register" className="text-blue-500 hover:underline">Create one</Link>
+                <p className="mt-4">
+                    Don't have an account? <Link to="/register" className="text-[#7CFFA1] hover:underline">Create one</Link>
                 </p>
             </div>
         </div>

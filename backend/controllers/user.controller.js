@@ -20,7 +20,8 @@ export const createUserController = async (req, res) => {
 
         res.status(201).json({ user, token });
     } catch (error) {
-        res.status(400).send(error.message);
+        console.log("Registration error:", error);
+        res.status(400).json({ error: error.message });
     }
 }
 
@@ -60,9 +61,9 @@ export const loginController = async (req, res) => {
 
     } catch (err) {
 
-        console.log(err);
+        console.log("Login error:", err);
 
-        res.status(400).send(err.message);
+        res.status(400).json({ error: err.message });
     }
 }
 

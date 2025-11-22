@@ -20,6 +20,18 @@ const projectSchema = new mongoose.Schema({
         type: Object,
         default: {}
     },
+    
+    messages: [{
+        message: String,
+        sender: {
+            _id: String,
+            email: String
+        },
+        timestamp: {
+            type: Date,
+            default: Date.now
+        }
+    }]
 
 })
 

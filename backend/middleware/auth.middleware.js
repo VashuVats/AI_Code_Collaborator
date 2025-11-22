@@ -4,7 +4,8 @@ import redisClient from "../services/redis.service.js";
 
 export const authUser = async (req, res, next) => {
     try {
-        const token = req.cookies.token || req.headers.authorization.split(' ')[ 1 ];
+        const bearer = req.headers.authorization;
+        const token = req.cookies.token || (bearer && bearer.startsWith('Bearer ') ? bearer.split(' ')[1] : undefined);
 
         if (!token) {
             return res.status(401).send({ error: 'Unauthorized User' });

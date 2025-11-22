@@ -134,3 +134,43 @@ export const updateFileTree = async ({ projectId, fileTree }) => {
 
     return project;
 }
+
+export const addMessage = async ({ projectId, message, sender }) => {
+    if (!projectId) {
+        throw new Error("projectId is required")
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(projectId)) {
+        throw new Error("Invalid projectId")
+    }
+
+    if (!message) {
+        throw new Error("message is required")
+    }
+
+    if (!sender) {
+        throw new Error("sender is required")
+    }
+
+    const project = await projectModel.findByIdAndUpdate(
+        projectId,
+        {
+            $push: {
+                messages: {
+                    message,
+                    sender: {
+                        _id: sender._id,
+                        email: sender.email
+                    }
+                }
+            }
+        },
+        { new: true }
+    )
+
+    if (!project) {
+        throw new Error("Project not found")
+    }
+
+    return project;
+}

@@ -4,7 +4,20 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [  tailwindcss(), react()],
-
-
+  plugins: [ tailwindcss(), react()],
+  
+  server: {
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp'
+    },
+    fs: {
+      // Allow serving files from one level up to the project root
+      allow: ['..']
+    }
+  },
+  
+  optimizeDeps: {
+    exclude: ['@webcontainer/api']
+  }
 })
